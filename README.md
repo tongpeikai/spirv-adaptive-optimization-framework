@@ -46,6 +46,11 @@ are guaranteed to work. Official releases builds are in the Vulkan SDK.
 <img alt="MacOS" src="kokoro/img/macos.png" width="20px" height="20px" hspace="2px"/>[![MacOS Build Status](https://storage.googleapis.com/spirv-tools/badges/build_status_macos_clang_release.svg)](https://storage.googleapis.com/spirv-tools/badges/build_link_macos_clang_release.html)
 <img alt="Windows" src="kokoro/img/windows.png" width="20px" height="20px" hspace="2px"/>[![Windows Status](https://github.com/KhronosGroup/SPIRV-Tools/actions/workflows/windows-ci-postsubmit.yml/badge.svg)](https://github.com/KhronosGroup/SPIRV-Tools/actions/workflows/windows-ci-postsubmit.yml)
 
+The upstream full Windows Postsubmit matrix is retained for manual dispatch because
+it is substantially slower than this project's release gates. Automatic validation
+continues through `adaptive-framework`, the focused Windows presubmit, Wasm, Bazel,
+Scorecard, and platform checks.
+
 
 
 [More downloads](docs/downloads.md)

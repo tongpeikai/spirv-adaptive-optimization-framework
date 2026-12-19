@@ -15,9 +15,8 @@
 name: Windows Postsubmit
 
 on:
-  push:
-    branches:
-      - main
+  # The upstream full Windows matrix is intentionally manual. The adaptive
+  # framework CI and Windows presubmit remain the automatic release gates.
   workflow_dispatch:
 
 permissions: {}
