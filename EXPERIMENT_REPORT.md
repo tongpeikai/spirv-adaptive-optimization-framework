@@ -15,8 +15,8 @@ Release build. Raw records are in `experiments/results/benchmark.json` and
 | Metric | Result |
 |---|---:|
 | Cases | 10 |
-| Adaptive wall-time P50 | 46.31 ms |
-| Adaptive wall-time P95 | 121.76 ms |
+| Adaptive wall-time P50 | 52.75 ms |
+| Adaptive wall-time P95 | 146.98 ms |
 | Repeat cache hit rate | 100% (10/10) |
 | Valid adaptive/native result rate | 100% (10/10) |
 | Mean adaptive input-size delta | -10.14% |
@@ -28,10 +28,11 @@ optimization implementation.
 
 Cache comparison on `graphicsfuzz_000.spv`, two repetitions in one process,
 was also recorded in `experiments/results/cache_comparison.json`: cache-on
-reported 1 hit, 5,548 bytes resident, and 275.35 ms wall time; cache-off
-reported 0 hits, 0 resident bytes, and 181.59 ms. This single small run shows
-the cache correctness benefit but not a speedup (process/timing noise dominates
-the tiny workload), so no acceleration claim is made.
+reported 1 hit, 5,548 bytes resident, and 114.56 ms wall time; cache-off
+reported 0 hits, 0 resident bytes, and 203.41 ms. This single small run shows
+cache correctness and a favorable timing sample, but it is too small for a
+performance claim; repeated process/timing noise dominates the workload, so no
+general acceleration claim is made.
 
 The final CTest registration contains three tests: `spirv-adaptive-selftest`,
 `spirv-adaptive-e2e`, and `spirv-adaptive-failure-replay`; all three passed.

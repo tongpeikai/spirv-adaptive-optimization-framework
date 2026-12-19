@@ -1,7 +1,7 @@
 [
   {
     "case": "graphicsfuzz_000.spv",
-    "adaptive_ms": 100.97000002861023,
+    "adaptive_ms": 131.51179999113083,
     "success": true,
     "input_bytes": 7968,
     "adaptive_bytes": 5548,
@@ -14,7 +14,7 @@
   },
   {
     "case": "graphicsfuzz_001.spv",
-    "adaptive_ms": 26.961900060996413,
+    "adaptive_ms": 31.28669993020594,
     "success": true,
     "input_bytes": 2452,
     "adaptive_bytes": 1956,
@@ -27,7 +27,7 @@
   },
   {
     "case": "graphicsfuzz_002.spv",
-    "adaptive_ms": 40.358299971558154,
+    "adaptive_ms": 45.92820000834763,
     "success": true,
     "input_bytes": 2060,
     "adaptive_bytes": 2060,
@@ -40,7 +40,7 @@
   },
   {
     "case": "graphicsfuzz_003.spv",
-    "adaptive_ms": 136.71340001747012,
+    "adaptive_ms": 159.6305000130087,
     "success": true,
     "input_bytes": 13336,
     "adaptive_bytes": 12952,
@@ -53,7 +53,7 @@
   },
   {
     "case": "graphicsfuzz_004.spv",
-    "adaptive_ms": 36.2948999973014,
+    "adaptive_ms": 32.277399906888604,
     "success": true,
     "input_bytes": 12368,
     "adaptive_bytes": 18180,
@@ -66,7 +66,7 @@
   },
   {
     "case": "graphicsfuzz_005.spv",
-    "adaptive_ms": 42.8035999648273,
+    "adaptive_ms": 45.07780005224049,
     "success": true,
     "input_bytes": 2416,
     "adaptive_bytes": 2416,
@@ -79,7 +79,7 @@
   },
   {
     "case": "graphicsfuzz_006.spv",
-    "adaptive_ms": 55.44769996777177,
+    "adaptive_ms": 57.63079994358122,
     "success": true,
     "input_bytes": 2728,
     "adaptive_bytes": 2728,
@@ -92,7 +92,7 @@
   },
   {
     "case": "graphicsfuzz_007.spv",
-    "adaptive_ms": 47.25689999759197,
+    "adaptive_ms": 55.64320005942136,
     "success": true,
     "input_bytes": 2668,
     "adaptive_bytes": 2668,
@@ -105,7 +105,7 @@
   },
   {
     "case": "graphicsfuzz_008.spv",
-    "adaptive_ms": 103.48599997814745,
+    "adaptive_ms": 106.03750008158386,
     "success": true,
     "input_bytes": 22972,
     "adaptive_bytes": 9256,
@@ -118,7 +118,7 @@
   },
   {
     "case": "graphicsfuzz_009.spv",
-    "adaptive_ms": 45.367600047029555,
+    "adaptive_ms": 49.84770005103201,
     "success": true,
     "input_bytes": 3728,
     "adaptive_bytes": 2416,
