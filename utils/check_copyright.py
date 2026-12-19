@@ -46,7 +46,8 @@ AUTHORS = ['The Khronos Group Inc.',
            'Nintendo',
            'Epic Games, Inc.',
            'NVIDIA Corporation',
-           'Diligent Graphics LLC']
+           'Diligent Graphics LLC',
+           'SPIRV Adaptive Optimization Framework contributors']
 CURRENT_YEAR = 2025
 
 FIRST_YEAR = 2014
