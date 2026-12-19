@@ -8,6 +8,6 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ninja-build
       - run: git clone --filter=blob:none https://github.com/KhronosGroup/SPIRV-Headers.git external/spirv-headers && git -C external/spirv-headers checkout 7944ae8122329d77f6618b5984bd95335828eb1a
       - run: cmake -S . -B build-adaptive -G Ninja -DCMAKE_BUILD_TYPE=Release -DSPIRV_SKIP_TESTS=ON
-      - run: cmake --build build-adaptive --target spirv-adaptive-opt spirv-adaptive-selftest -j2
+      - run: cmake --build build-adaptive --target spirv-adaptive-opt spirv-adaptive-selftest spirv-opt -j2
       - run: ctest --test-dir build-adaptive -R spirv-adaptive-selftest --output-on-failure
       - run: python3 experiments/run_adaptive_benchmark.py
