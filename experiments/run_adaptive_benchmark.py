@@ -1,10 +1,14 @@
 import csv, json, pathlib, subprocess, sys, time
 
 root = pathlib.Path(__file__).resolve().parents[1]
-exe = root / "build-adaptive-vs" / "tools" / "Release" / ("spirv-adaptive-opt.exe" if sys.platform == "win32" else "spirv-adaptive-opt")
+tool_name = "spirv-adaptive-opt.exe" if sys.platform == "win32" else "spirv-adaptive-opt"
+opt_name = "spirv-opt.exe" if sys.platform == "win32" else "spirv-opt"
+tool_candidates = [root / "build-adaptive-vs" / "tools" / "Release", root / "build-adaptive" / "tools"]
+tool_dir = next((p for p in tool_candidates if (p / tool_name).exists()), tool_candidates[0])
+exe = tool_dir / tool_name
 sample_inputs = [root / "test" / "fuzzers" / "corpora" / "spv" / (f"graphicsfuzz_{i:03d}.spv") for i in range(10)]
 sample_inputs = [p for p in sample_inputs if p.exists()]
-spirv_opt = root / "build-adaptive-vs" / "tools" / "Release" / ("spirv-opt.exe" if sys.platform == "win32" else "spirv-opt")
+spirv_opt = tool_dir / opt_name
 outdir = root / "experiments" / "results"; outdir.mkdir(parents=True, exist_ok=True)
 rows=[]
 for index, sample in enumerate(sample_inputs):
