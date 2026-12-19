@@ -15,10 +15,13 @@ Features Analyze(const std::vector<uint32_t>& b) {
   for(size_t i=5;i<b.size();) { uint32_t wc=Wc(b[i]); if(!wc || i+wc>b.size()) break; uint32_t op=Op(b[i]); ++f.instructions; ++f.opcode_counts[op];
     if(op==spv::OpFunction) ++f.functions;
     if(op==spv::OpLabel) { ++f.blocks; labels.push_back(b[i+1]); }
-    if(op==spv::OpLoad) ++f.loads; if(op==spv::OpStore) ++f.stores;
+    if(op==spv::OpLoad) ++f.loads;
+    if(op==spv::OpStore) ++f.stores;
     if(op==spv::OpBranch || op==spv::OpBranchConditional || op==spv::OpSwitch) ++f.branches;
     if(op==spv::OpConstant || op==spv::OpConstantTrue || op==spv::OpConstantFalse || op==spv::OpConstantNull || op==spv::OpSpecConstant || op==spv::OpSpecConstantTrue || op==spv::OpSpecConstantFalse || op==spv::OpSpecConstantComposite || op==spv::OpSpecConstantOp) ++f.constants;
-    if(op==spv::OpPhi) ++f.phis; i+=wc; }
+    if(op==spv::OpPhi) ++f.phis;
+    i+=wc;
+  }
   f.cfg_edges = f.blocks ? f.blocks-1 + f.branches : 0; f.loops = f.cfg_edges > f.blocks ? f.cfg_edges-f.blocks+1 : 0; return f;
 }
 std::string Features::ToJson() const { std::ostringstream s; s<<"{\"instructions\":"<<instructions<<",\"functions\":"<<functions<<",\"blocks\":"<<blocks<<",\"cfg_edges\":"<<cfg_edges<<",\"loads\":"<<loads<<",\"stores\":"<<stores<<",\"branches\":"<<branches<<",\"constants\":"<<constants<<",\"phis\":"<<phis<<",\"loops\":"<<loops<<"}"; return s.str(); }
@@ -121,7 +124,9 @@ Result Optimize(const std::vector<uint32_t>& input, const Options& o,
     if (o.max_ms && total_ms >= o.max_ms) { r.diagnostics = "soft time budget reached at prefix " + std::to_string(index + 1); break; }
   }
   r.binary = current; r.after = Analyze(current); r.success = true;
-  if (c && o.cache) c->Put(key, current); copy_cache_stats(); return r;
+  if (c && o.cache) c->Put(key, current);
+  copy_cache_stats();
+  return r;
 }
 std::string Result::ToJson() const {std::ostringstream s;s<<"{\"success\":"<<(success?"true":"false")<<",\"cache_hit\":"<<(cache_hit?"true":"false")<<",\"fallback\":"<<(fell_back?"true":"false")<<",\"cache\":{\"hits\":"<<cache_hits<<",\"misses\":"<<cache_misses<<",\"evictions\":"<<cache_evictions<<",\"bytes\":"<<cache_bytes<<"},\"before\":"<<before.ToJson()<<",\"after\":"<<after.ToJson()<<",\"passes\":[";for(size_t i=0;i<passes.size();++i){if(i)s<<",";s<<"{\"name\":"<<Q(passes[i].name)<<",\"status\":"<<Q(passes[i].status)<<",\"reason\":"<<Q(passes[i].reason)<<",\"before\":"<<passes[i].before<<",\"after\":"<<passes[i].after<<",\"before_bytes\":"<<passes[i].before_bytes<<",\"after_bytes\":"<<passes[i].after_bytes<<",\"elapsed_us\":"<<passes[i].elapsed_us<<"}";}s<<"],\"diagnostics\":"<<Q(diagnostics)<<"}";return s.str();}
 }}
