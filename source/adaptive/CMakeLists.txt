@@ -1,0 +1,5 @@
+set(SPIRV_ADAPTIVE_SOURCES adaptive_optimizer.cpp adaptive_optimizer.h)
+add_library(SPIRV-Tools-adaptive STATIC ${SPIRV_ADAPTIVE_SOURCES})
+spvtools_default_compile_options(SPIRV-Tools-adaptive)
+target_include_directories(SPIRV-Tools-adaptive PUBLIC ${spirv-tools_SOURCE_DIR}/include ${spirv-tools_SOURCE_DIR})
+target_link_libraries(SPIRV-Tools-adaptive PUBLIC SPIRV-Tools-opt ${SPIRV_TOOLS_FULL_VISIBILITY})

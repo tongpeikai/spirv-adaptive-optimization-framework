@@ -1,0 +1,8 @@
+{
+  "cases": 10,
+  "p50_ms": 46.312250022310764,
+  "p95_ms": 121.76106999977489,
+  "cache_hit_rate": 1.0,
+  "valid_rate": 1.0,
+  "adaptive_size_delta_mean": -0.10138766002780433
+}

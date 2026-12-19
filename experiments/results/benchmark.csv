@@ -1,0 +1,11 @@
+case,adaptive_ms,success,input_bytes,adaptive_bytes,native_O_bytes,native_Os_bytes,cache_hit_on_repeat,cache_hits,fallback,native_valid
+graphicsfuzz_000.spv,100.97000002861023,True,7968,5548,5548,5548,True,1,False,True
+graphicsfuzz_001.spv,26.961900060996413,True,2452,1956,1956,1956,True,1,False,True
+graphicsfuzz_002.spv,40.358299971558154,True,2060,2060,2060,2060,True,1,False,True
+graphicsfuzz_003.spv,136.71340001747012,True,13336,12952,12952,12952,True,1,False,True
+graphicsfuzz_004.spv,36.2948999973014,True,12368,18180,18180,18180,True,1,False,True
+graphicsfuzz_005.spv,42.8035999648273,True,2416,2416,2416,2416,True,1,False,True
+graphicsfuzz_006.spv,55.44769996777177,True,2728,2728,2728,2728,True,1,False,True
+graphicsfuzz_007.spv,47.25689999759197,True,2668,2668,2668,2668,True,1,False,True
+graphicsfuzz_008.spv,103.48599997814745,True,22972,9256,9256,9256,True,1,False,True
+graphicsfuzz_009.spv,45.367600047029555,True,3728,2416,2416,2416,True,1,False,True

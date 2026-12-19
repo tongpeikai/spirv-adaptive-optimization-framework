@@ -1,0 +1,18 @@
+[
+  {
+    "condition": "cache_on",
+    "elapsed_ms": 275.3537999233231,
+    "cache_hit": true,
+    "cache_hits": 1,
+    "cache_bytes": 5548,
+    "output_bytes": 5548
+  },
+  {
+    "condition": "cache_off",
+    "elapsed_ms": 181.59190006554127,
+    "cache_hit": false,
+    "cache_hits": 0,
+    "cache_bytes": 0,
+    "output_bytes": 5548
+  }
+]
