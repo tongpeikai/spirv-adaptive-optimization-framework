@@ -4,7 +4,7 @@ jobs:
   build-and-smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: sudo apt-get update && sudo apt-get install -y ninja-build
       - run: git clone --filter=blob:none https://github.com/KhronosGroup/SPIRV-Headers.git external/spirv-headers && git -C external/spirv-headers checkout 7944ae8122329d77f6618b5984bd95335828eb1a
       - run: cmake -S . -B build-adaptive -G Ninja -DCMAKE_BUILD_TYPE=Release -DSPIRV_SKIP_TESTS=ON
